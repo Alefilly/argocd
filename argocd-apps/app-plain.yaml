@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-plain
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Alefilly/argocd.git
+    targetRevision: main
+    path: plain-manifests
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo-plain
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
